@@ -1,0 +1,419 @@
+{
+  "info": {
+    "name": "Toko Madura API — Week 10",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Sprint 08 — RESTful API barang & transaksi. Jalankan `php artisan serve` dulu. Urutan request mengikuti slide Demo & API Testing."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Barang",
+      "item": [
+        {
+          "name": "01 GET semua barang (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "02 POST tambah barang (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"BRG-010\",\n  \"nama\": \"Rokok Kretek 12\",\n  \"kategori\": \"Rokok\",\n  \"satuan\": \"bungkus\",\n  \"harga_jual\": 24000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "03 GET detail barang (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 PUT ubah barang (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "10"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"BRG-010\",\n  \"nama\": \"Rokok Kretek 12 Batang\",\n  \"kategori\": \"Rokok\",\n  \"satuan\": \"bungkus\",\n  \"harga_jual\": 25000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "05 DELETE hapus barang (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "10"
+              ]
+            }
+          }
+        },
+        {
+          "name": "06 POST validasi data kosong (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"\",\n  \"nama\": \"\",\n  \"kategori\": \"\",\n  \"satuan\": \"\",\n  \"harga_jual\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "07 POST validasi nama > 100 karakter (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"BRG-011\",\n  \"nama\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"kategori\": \"Rokok\",\n  \"satuan\": \"bungkus\",\n  \"harga_jual\": 24000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "08 GET barang tidak ada (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaksi (barang masuk / keluar)",
+      "item": [
+        {
+          "name": "GET semua transaksi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/transaksis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transaksis"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET transaksi keluar saja",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/transaksis?jenis=keluar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transaksis"
+              ],
+              "query": [
+                {
+                  "key": "jenis",
+                  "value": "keluar"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST barang masuk (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/9/transaksis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "9",
+                "transaksis"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis\": \"masuk\",\n  \"tanggal\": \"2026-11-23\",\n  \"jumlah\": 10,\n  \"harga\": 19000,\n  \"keterangan\": \"Pangkalan LPG Pak Halim\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST barang keluar melebihi stok (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/barangs/9/transaksis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "barangs",
+                "9",
+                "transaksis"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis\": \"keluar\",\n  \"tanggal\": \"2026-11-23\",\n  \"jumlah\": 99,\n  \"harga\": 22000,\n  \"keterangan\": \"Penjualan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE transaksi keluar (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/transaksis/18",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transaksis",
+                "18"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
