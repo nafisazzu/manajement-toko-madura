@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Toko Madura — Frontend API Integration</title>
+  <meta name="description" content="Frontend Toko Madura yang terhubung ke Laravel REST API: login JWT, daftar program, tambah, edit, dan hapus.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23facc15%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23064e3b%27 font-family=%27sans-serif%27%3ETM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">TM</span> <span>Toko<strong>Madura</strong></span></a>
+      <div id="user-info-wrap" class="user">
+        <span id="user-info"></span>
+        <button id="logout-btn" class="btn small ghost" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOGIN (JWT) -->
+    <section id="login-view" class="panel narrow" aria-labelledby="login-title">
+      <h1 id="login-title">Login</h1>
+      <p class="muted">Login ke Laravel API. Token JWT disimpan di <code>sessionStorage</code> dan dikirim lewat header <code>Authorization: Bearer</code>.</p>
+      <form id="login-form" novalidate>
+        <label>Email
+          <input id="email" type="email" autocomplete="username" value="admin@tokomadura.com" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" value="password123" required>
+        </label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- APLIKASI -->
+    <div id="app-view" hidden>
+      <section class="hero">
+        <h1>Program Toko Madura</h1>
+        <p>Data diambil dari <code>GET /api/programs</code>, lalu dikelola lewat POST, PUT, dan DELETE.</p>
+      </section>
+
+      <div class="layout">
+        <section aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title">Daftar Program</h2>
+            <span id="program-count" class="badge"></span>
+          </div>
+          <p id="list-status" class="status" role="status"></p>
+          <div id="program-list" class="grid"></div>
+        </section>
+
+        <aside>
+          <section class="panel" aria-labelledby="form-title">
+            <h2 id="form-title">Tambah Program</h2>
+            <form id="program-form" novalidate>
+              <input type="hidden" id="program-id" name="id">
+              <label>Nama Program
+                <input id="name" name="name" type="text" maxlength="255" required>
+              </label>
+              <label>Deskripsi
+                <textarea id="description" name="description" rows="3"></textarea>
+              </label>
+              <label>Gambar
+                <input id="image" name="image" type="file" accept="image/*">
+              </label>
+              <p id="image-hint" class="muted small-text"></p>
+              <p id="form-error" class="error" role="alert"></p>
+              <div class="row">
+                <button id="submit-btn" class="btn" type="submit">Simpan Program</button>
+                <button id="cancel-edit" class="btn ghost" type="button" hidden>Batal</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="log-title">
+            <h2 id="log-title">Log Request</h2>
+            <table class="log">
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Status</th><th>Pesan</th></tr></thead>
+              <tbody id="log-body"></tbody>
+            </table>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
