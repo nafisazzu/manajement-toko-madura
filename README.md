@@ -1,6 +1,6 @@
-# Toko Madura Web — Praktikum Pemrograman Web (Week 2–7)
+# Toko Madura Web — Praktikum Pemrograman Web (Week 2–14)
 
-Pengerjaan semua task modul Pertemuan 2–7. Contoh **PresidenKu** di slide diganti tema **Toko Madura**: pencatatan **barang masuk** dan **barang keluar** (stok = masuk − keluar).
+Pengerjaan task modul Pertemuan 2–7 dan 12–14 (Week 8–11 mengikuti folder masing-masing). Contoh **PresidenKu** di slide diganti tema **Toko Madura**: pencatatan **barang masuk** dan **barang keluar** (stok = masuk − keluar).
 
 | Folder | Pertemuan | Materi | Jalankan |
 |---|---|---|---|
@@ -10,6 +10,9 @@ Pengerjaan semua task modul Pertemuan 2–7. Contoh **PresidenKu** di slide diga
 | `week5/` | 5 | PHP prosedural | `php -S localhost:8000 -t week5` |
 | `week6/` | 6 | PHP OOP | `php -S localhost:8000 -t week6` |
 | `week7/` | 7 | MVC | `php -S localhost:8000 -t week7` |
+| `week12/` | 12 | File upload & storage (Laravel + JWT) | lihat `week12/README.md` |
+| `week13/` | 13 | CORS & API integration (frontend :3000 + Laravel API :8000) | lihat `week13/README.md` |
+| `week14/` | 14 | SEO & frontend optimization | lihat `week14/README.md` |
 
 Setiap folder punya `README.md` berisi pemetaan task, checklist, dan jawaban pertanyaan demo/review.
 
